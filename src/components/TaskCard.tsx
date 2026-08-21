@@ -106,7 +106,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         {...attributes}
         {...listeners}
         aria-label={`Drag to reorder: ${task.title}`}
-        className="mt-0.5 flex-shrink-0 cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+        className="mt-0.5 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 md:h-8 md:w-8"
       >
         <GripIcon />
       </button>
@@ -117,7 +117,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         aria-pressed={task.completed}
         aria-label={task.completed ? `Mark "${task.title}" incomplete` : `Mark "${task.title}" complete`}
         className={[
-          "mt-0.5 flex-shrink-0 w-4 h-4 rounded-full border-2 transition-colors duration-150",
+          "mt-0.5 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-150 md:h-8 md:w-8",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
           task.completed
             ? "bg-emerald-500 border-emerald-500"
@@ -181,8 +181,8 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         onClick={handleDelete}
         aria-label={`Delete task: ${task.title}`}
         className={[
-          "flex-shrink-0 p-1 rounded-md text-slate-300",
-          "opacity-0 group-hover:opacity-100 focus:opacity-100",
+          "flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md text-slate-300",
+          "opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100",
           "hover:text-rose-500 hover:bg-rose-50",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400",
           "transition-all duration-150",

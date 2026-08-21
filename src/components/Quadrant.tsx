@@ -68,7 +68,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
         meta.accent.border,
         // Highlight the drop zone when a drag is hovering over it.
         isOver ? "bg-indigo-50/60 shadow-inner" : "bg-white/80",
-        "min-h-[300px] sm:min-h-[320px] scroll-mt-24",
+        "min-h-[260px] sm:min-h-[300px] md:min-h-[320px] scroll-mt-24",
       ].join(" ")}
     >
       {/* ── Header ── */}
@@ -121,7 +121,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
           {tasks.length === 0 ? (
             // Empty state guidance — never leave a quadrant blank.
             <div className="flex-1 flex items-center justify-center py-8">
-              <p className="text-xs text-slate-300 font-medium text-center leading-relaxed select-none">
+              <p className="px-6 text-xs text-slate-500 font-medium text-center leading-relaxed select-none">
                 {meta.emptyMessage}
               </p>
             </div>
