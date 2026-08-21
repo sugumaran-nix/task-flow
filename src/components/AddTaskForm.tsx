@@ -54,7 +54,7 @@ export const AddTaskForm: React.FC<AddTaskFormProps> = ({ quadrantId, onAdd }) =
         onClick={() => setIsOpen(true)}
         aria-label={`Add a task to this quadrant`}
         className={[
-          "w-full flex items-center gap-2 px-3 py-2 rounded-lg",
+          "w-full min-h-11 flex items-center gap-2 px-3 py-2 rounded-lg",
           "text-sm font-medium text-slate-400",
           "hover:bg-slate-50 hover:text-indigo-600",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
@@ -112,7 +112,7 @@ export const AddTaskForm: React.FC<AddTaskFormProps> = ({ quadrantId, onAdd }) =
           disabled={!title.trim()}
           aria-label="Save task"
           className={[
-            "px-3 py-1 rounded-md text-xs font-semibold",
+            "min-h-10 px-3 py-2 rounded-md text-xs font-semibold",
             "bg-indigo-600 text-white",
             "hover:bg-indigo-700 active:bg-indigo-800",
             "disabled:opacity-40 disabled:cursor-not-allowed",
@@ -130,7 +130,7 @@ export const AddTaskForm: React.FC<AddTaskFormProps> = ({ quadrantId, onAdd }) =
           }}
           aria-label="Cancel adding task"
           className={[
-            "px-3 py-1 rounded-md text-xs font-medium text-slate-500",
+            "min-h-10 px-3 py-2 rounded-md text-xs font-medium text-slate-500",
             "hover:bg-slate-100",
             "focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400",
             "transition-colors",
@@ -138,7 +138,7 @@ export const AddTaskForm: React.FC<AddTaskFormProps> = ({ quadrantId, onAdd }) =
         >
           Cancel
         </button>
-        <span className="ml-auto text-[10px] text-slate-300">↵ to save · Esc to close</span>
+        <span className="ml-auto hidden text-[10px] text-slate-300 sm:inline">↵ to save · Esc to close</span>
       </div>
     </div>
   );
