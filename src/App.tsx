@@ -90,6 +90,14 @@ function AppShell() {
           </p>
         </div>
 
+        <nav className="mb-5 flex gap-2 overflow-x-auto pb-1 md:hidden" aria-label="Jump to quadrant">
+          {[['do', 'Do first'], ['schedule', 'Schedule'], ['delegate', 'Delegate'], ['eliminate', 'Eliminate']].map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="min-h-10 shrink-0 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+              {label}
+            </a>
+          ))}
+        </nav>
+
         {/* Axis labels — desktop only */}
         <div className="hidden md:grid grid-cols-2 gap-6 mb-2 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-rose-400">

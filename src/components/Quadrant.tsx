@@ -61,20 +61,21 @@ export const Quadrant: React.FC<QuadrantProps> = ({
   return (
     // ── Outer card ──
     <section
+      id={meta.id}
       aria-label={`${meta.label} quadrant — ${meta.subtitle}`}
       className={[
         "flex flex-col rounded-2xl border-2 transition-all duration-200",
         meta.accent.border,
         // Highlight the drop zone when a drag is hovering over it.
         isOver ? "bg-indigo-50/60 shadow-inner" : "bg-white/80",
-        "min-h-[320px]",
+        "min-h-[260px] sm:min-h-[300px] md:min-h-[320px] scroll-mt-24",
       ].join(" ")}
     >
       {/* ── Header ── */}
       <div
         className={[
           "flex items-start justify-between gap-2",
-          "px-5 pt-5 pb-4 rounded-t-2xl",
+          "px-4 pt-4 pb-3 rounded-t-2xl sm:px-5 sm:pt-5 sm:pb-4",
           meta.accent.headerBg,
         ].join(" ")}
       >
@@ -111,7 +112,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
       {/* ── Task list (droppable + sortable zone) ── */}
       <div
         ref={setNodeRef}
-        className="flex-1 flex flex-col gap-2 p-4 pt-3 overflow-y-auto"
+        className="flex-1 flex flex-col gap-2 p-3 pt-2 overflow-y-auto sm:p-4 sm:pt-3"
       >
         <SortableContext
           items={tasks.map((t) => t.id)}
@@ -120,7 +121,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
           {tasks.length === 0 ? (
             // Empty state guidance — never leave a quadrant blank.
             <div className="flex-1 flex items-center justify-center py-8">
-              <p className="text-xs text-slate-300 font-medium text-center leading-relaxed select-none">
+              <p className="px-6 text-xs text-slate-500 font-medium text-center leading-relaxed select-none">
                 {meta.emptyMessage}
               </p>
             </div>
@@ -138,7 +139,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
       </div>
 
       {/* ── Add Task Form ── */}
-      <div className="px-4 pb-4">
+      <div className="px-3 pb-3 sm:px-4 sm:pb-4">
         <AddTaskForm quadrantId={meta.id} onAdd={onAddTask} />
       </div>
     </section>
